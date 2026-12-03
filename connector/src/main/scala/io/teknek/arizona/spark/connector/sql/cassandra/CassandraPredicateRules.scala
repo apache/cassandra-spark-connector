@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-package org.apache.spark.sql.cassandra
+package io.teknek.arizona.spark.connector.sql.cassandra
 
 import _root_.io.teknek.arizona.spark.connector.cql.TableDef
 import org.apache.spark.sql.sources.Filter

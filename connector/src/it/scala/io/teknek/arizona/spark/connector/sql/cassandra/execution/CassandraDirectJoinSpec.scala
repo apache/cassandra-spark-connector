@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-package org.apache.spark.sql.cassandra.execution
+package io.teknek.arizona.spark.connector.sql.cassandra.execution
 
 import java.sql.Timestamp
 import java.time.Instant
@@ -27,8 +27,8 @@ import _root_.io.teknek.arizona.spark.connector.cql.CassandraConnector
 import _root_.io.teknek.arizona.spark.connector.{SparkCassandraITFlatSpecBase, _}
 import org.apache.spark.sql._
 import org.apache.spark.sql.functions._
-import _root_.org.apache.spark.sql.cassandra.CassandraSourceRelation._
-import _root_.org.apache.spark.sql.cassandra._
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra.CassandraSourceRelation._
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra._
 import org.apache.spark.sql.execution.streaming.StreamingQueryWrapper
 import org.scalatest.concurrent.Eventually
 

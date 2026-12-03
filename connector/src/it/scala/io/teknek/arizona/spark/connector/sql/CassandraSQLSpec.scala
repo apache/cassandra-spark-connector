@@ -19,7 +19,7 @@
 package io.teknek.arizona.spark.connector.sql
 
 import scala.concurrent.Future
-import _root_.org.apache.spark.sql.cassandra._
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra._
 import _root_.io.teknek.arizona.spark.connector.SparkCassandraITFlatSpecBase
 import _root_.io.teknek.arizona.spark.connector.cql.CassandraConnector
 import com.datastax.oss.driver.api.core.DefaultProtocolVersion
@@ -576,7 +576,7 @@ class CassandraSQLSpec extends SparkCassandraITFlatSpecBase with DefaultCluster 
   it should "allow to select UDT collection column and nested UDT column" in {
     val result = spark
       .read
-      .format("org.apache.spark.sql.cassandra")
+      .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .options(
         Map(
           "table" -> "objects",
@@ -591,7 +591,7 @@ class CassandraSQLSpec extends SparkCassandraITFlatSpecBase with DefaultCluster 
   it should "allow writing UDTs to C* tables" in {
     spark
       .read
-      .format("org.apache.spark.sql.cassandra")
+      .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .options(
         Map(
           "table" -> "objects",
@@ -600,7 +600,7 @@ class CassandraSQLSpec extends SparkCassandraITFlatSpecBase with DefaultCluster 
       )
       .load()
       .write
-      .format("org.apache.spark.sql.cassandra")
+      .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .mode("APPEND")
       .options(
         Map(
@@ -659,7 +659,7 @@ class CassandraSQLSpec extends SparkCassandraITFlatSpecBase with DefaultCluster 
   it should "write C* Tuple using sql" in {
     spark
       .read
-      .format("org.apache.spark.sql.cassandra")
+      .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .options(
         Map(
           "table" -> "tuple_test1",
@@ -668,7 +668,7 @@ class CassandraSQLSpec extends SparkCassandraITFlatSpecBase with DefaultCluster 
       )
       .load()
       .write
-      .format("org.apache.spark.sql.cassandra")
+      .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .mode("APPEND")
       .options(
         Map(
@@ -681,11 +681,11 @@ class CassandraSQLSpec extends SparkCassandraITFlatSpecBase with DefaultCluster 
   it should "handle keyspace with quoted name" in {
     spark
       .read
-      .format("org.apache.spark.sql.cassandra")
+      .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .options(Map("table" -> "test", "keyspace" -> "sqlQuotedKeyspace"))
       .load()
       .write
-      .format("org.apache.spark.sql.cassandra")
+      .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .options(Map("table" -> "test_copy", "keyspace" -> "sqlQuotedKeyspace"))
       .mode("append")
       .save()

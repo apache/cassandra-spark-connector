@@ -25,7 +25,7 @@ import _root_.io.teknek.arizona.spark.connector.datasource.CassandraSourceUtil.c
 import _root_.io.teknek.arizona.spark.connector.writer.{TTLOption, TimestampOption, WriteConf}
 import org.apache.spark.SparkConf
 import org.apache.spark.sql.SparkSession
-import _root_.org.apache.spark.sql.cassandra.CassandraSourceRelation.{TTLParam, WriteTimeParam}
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra.CassandraSourceRelation.{TTLParam, WriteTimeParam}
 import org.apache.spark.sql.connector.write._
 import org.apache.spark.sql.connector.write.streaming.{StreamingDataWriterFactory, StreamingWrite}
 import org.apache.spark.sql.internal.connector.SupportsStreamingUpdateAsAppend

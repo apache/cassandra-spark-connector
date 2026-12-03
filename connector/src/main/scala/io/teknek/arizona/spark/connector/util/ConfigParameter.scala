@@ -23,7 +23,7 @@ import _root_.io.teknek.arizona.spark.connector.rdd.ReadConf
 import _root_.io.teknek.arizona.spark.connector.types.ColumnTypeConf
 import _root_.io.teknek.arizona.spark.connector.writer.WriteConf
 import org.apache.spark.SparkConf
-import _root_.org.apache.spark.sql.cassandra.CassandraSourceRelation
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra.CassandraSourceRelation
 
 class ConfigParameter[T] private (
   val name: String,

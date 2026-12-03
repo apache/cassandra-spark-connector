@@ -141,7 +141,7 @@ class GeometricTypeSpec extends SparkCassandraITFlatSpecBase with DefaultCluster
     result.get[LineString](0, classOf[LineString]) should be(expected)
   }
 
-  def readGeoDF: DataFrame = spark.read.format("org.apache.spark.sql.cassandra").option("table", "geom").option("keyspace", ks).load()
+  def readGeoDF: DataFrame = spark.read.format("io.teknek.arizona.spark.connector.sql.cassandra").option("table", "geom").option("keyspace", ks).load()
 
   "SparkSQL" should "read point types" in dseOnly {
     val result = readGeoDF.select("pnt").collect
@@ -169,7 +169,7 @@ class GeometricTypeSpec extends SparkCassandraITFlatSpecBase with DefaultCluster
     LineString.fromWellKnownText(result(0).getString(0)) should be(expected)
   }
 
-  def writeGeoDF(df: DataFrame): Unit = df.write.mode(SaveMode.Append).format("org.apache.spark.sql.cassandra").options(Map("table" -> "geom", "keyspace" -> ks)).save
+  def writeGeoDF(df: DataFrame): Unit = df.write.mode(SaveMode.Append).format("io.teknek.arizona.spark.connector.sql.cassandra").options(Map("table" -> "geom", "keyspace" -> ks)).save
 
   it should "write point types" in dseOnly {
     val expected = Point.fromCoordinates(1.1, 2.2)

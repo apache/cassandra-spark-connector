@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-package org.apache.spark.sql.cassandra
+package io.teknek.arizona.spark.connector.sql.cassandra
 
 import java.time.format.DateTimeFormatter
 import java.util.concurrent.TimeUnit
@@ -27,7 +27,7 @@ import scala.util.{Failure, Success, Try}
 
 import org.apache.commons.lang3.StringEscapeUtils
 import org.apache.spark.SparkConf
-import _root_.org.apache.spark.sql.cassandra.SolrConstants._
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra.SolrConstants._
 import org.apache.spark.sql.sources._
 
 import com.datastax.dse.driver.api.core.metadata.DseNodeProperties

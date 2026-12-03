@@ -28,7 +28,7 @@ import _root_.io.teknek.arizona.spark.connector.cql.{AuthConf, AuthConfFactory, 
 import _root_.io.teknek.arizona.spark.connector.util.DriverUtil.toName
 import org.apache.spark.SparkConf
 import org.apache.spark.sql.{SaveMode, SparkSession}
-import _root_.org.apache.spark.sql.cassandra._
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra._
 import org.apache.spark.sql.catalyst.analysis.NoSuchTableException
 import org.apache.spark.sql.functions._
 import org.apache.spark.sql.types.{IntegerType, StringType, StructField, StructType}
@@ -116,7 +116,7 @@ class CassandraDataFrameSpec extends SparkCassandraITFlatSpecBase with DefaultCl
   "A DataFrame" should "be able to be created programmatically" in {
     val df = spark
       .read
-      .format("org.apache.spark.sql.cassandra")
+      .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .options(
         Map(
           "table" -> "kv",
@@ -131,7 +131,7 @@ class CassandraDataFrameSpec extends SparkCassandraITFlatSpecBase with DefaultCl
   it should "be able to be saved programmatically" in {
     val df = spark
       .read
-      .format("org.apache.spark.sql.cassandra")
+      .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .options(
         Map(
           "table" -> "kv",
@@ -141,7 +141,7 @@ class CassandraDataFrameSpec extends SparkCassandraITFlatSpecBase with DefaultCl
       .load()
 
     df.write
-      .format("org.apache.spark.sql.cassandra")
+      .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .options(
         Map(
           "table" -> "kv_copy",
@@ -155,7 +155,7 @@ class CassandraDataFrameSpec extends SparkCassandraITFlatSpecBase with DefaultCl
 
     val dfCopy = spark
       .read
-      .format("org.apache.spark.sql.cassandra")
+      .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .options(
         Map(
           "table" -> "kv_copy",
@@ -185,7 +185,7 @@ class CassandraDataFrameSpec extends SparkCassandraITFlatSpecBase with DefaultCl
   it should " be able to create a C* schema from a table" in {
      val df = spark
       .read
-      .format("org.apache.spark.sql.cassandra")
+      .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .options(
         Map(
           "table" -> "kv",
@@ -206,7 +206,7 @@ class CassandraDataFrameSpec extends SparkCassandraITFlatSpecBase with DefaultCl
   it should " be able to create a customized C* schema from a table" in {
     val df = spark
       .read
-      .format("org.apache.spark.sql.cassandra")
+      .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .options(
         Map(
           "table" -> "kv",
@@ -229,7 +229,7 @@ class CassandraDataFrameSpec extends SparkCassandraITFlatSpecBase with DefaultCl
   it should " provide useful messages when creating a table with columnName mismatches" in {
     val df = spark
       .read
-      .format("org.apache.spark.sql.cassandra")
+      .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .options(
         Map(
           "table" -> "kv",
@@ -254,7 +254,7 @@ class CassandraDataFrameSpec extends SparkCassandraITFlatSpecBase with DefaultCl
     val exception = intercept[NoSuchTableException] {
       val df = spark
         .read
-        .format("org.apache.spark.sql.cassandra")
+        .format("io.teknek.arizona.spark.connector.sql.cassandra")
         .options(
           Map(
             "table" -> "randomtable",
@@ -270,7 +270,7 @@ class CassandraDataFrameSpec extends SparkCassandraITFlatSpecBase with DefaultCl
     val exception = intercept[NoSuchTableException] {
       val df = spark
         .read
-        .format("org.apache.spark.sql.cassandra")
+        .format("io.teknek.arizona.spark.connector.sql.cassandra")
         .options(
           Map(
             "table" -> "hardertoremembertablename",
@@ -286,7 +286,7 @@ class CassandraDataFrameSpec extends SparkCassandraITFlatSpecBase with DefaultCl
   it should "read and write C* Tuple columns" in {
     val df = spark
       .read
-      .format("org.apache.spark.sql.cassandra")
+      .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .options(Map("table" -> "tuple_test1", "keyspace" -> ks, "cluster" -> "ClusterOne"))
       .load
 
@@ -295,7 +295,7 @@ class CassandraDataFrameSpec extends SparkCassandraITFlatSpecBase with DefaultCl
     df.first.getStruct(1).getInt(1) should be (3)
 
     df.write
-      .format("org.apache.spark.sql.cassandra")
+      .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .options(Map("table" -> "tuple_test2", "keyspace" -> ks, "cluster" -> "ClusterOne"))
       .mode("append")
       .save
@@ -308,7 +308,7 @@ class CassandraDataFrameSpec extends SparkCassandraITFlatSpecBase with DefaultCl
   it should "read and write C* LocalDate columns" in skipIfProtocolVersionLT(DefaultProtocolVersion.V4){
     val df = spark
       .read
-      .format("org.apache.spark.sql.cassandra")
+      .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .options(Map("table" -> "date_test", "keyspace" -> ks, "cluster" -> "ClusterOne"))
       .load
 
@@ -316,7 +316,7 @@ class CassandraDataFrameSpec extends SparkCassandraITFlatSpecBase with DefaultCl
     df.first.getDate(1) should be (new LocalDate(1930, 5, 31).toDate)
 
     df.write
-      .format("org.apache.spark.sql.cassandra")
+      .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .options(Map("table" -> "date_test2", "keyspace" -> ks, "cluster" -> "ClusterOne"))
       .mode("append")
       .save
@@ -372,14 +372,14 @@ class CassandraDataFrameSpec extends SparkCassandraITFlatSpecBase with DefaultCl
 
     frame
       .write
-      .format("org.apache.spark.sql.cassandra")
+      .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .mode(SaveMode.Append)
       .options(Map("table" -> table, "keyspace" -> ks))
       .save()
 
     val loaded = spark.sqlContext
       .read
-      .format("org.apache.spark.sql.cassandra")
+      .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .options(Map("table" -> table, "keyspace" -> ks))
       .load()
       .select("id", "col1", "col2")
@@ -395,7 +395,7 @@ class CassandraDataFrameSpec extends SparkCassandraITFlatSpecBase with DefaultCl
   it should "complain when non-equality predicate on timeuuid is detected" in cassandraOnly {
     val df = spark
       .read
-      .format("org.apache.spark.sql.cassandra")
+      .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .options(
         Map(
           "table" -> "timeuuidtable",
@@ -424,7 +424,7 @@ class CassandraDataFrameSpec extends SparkCassandraITFlatSpecBase with DefaultCl
 
     spark
       .read
-      .format("org.apache.spark.sql.cassandra")
+      .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .options(Map("table" -> "tuple_test1", "keyspace" -> ks, "cluster" -> "myCluster"))
       .load
       .count()
@@ -437,14 +437,14 @@ class CassandraDataFrameSpec extends SparkCassandraITFlatSpecBase with DefaultCl
   it should "properly join tables with mixed case column names" in {
     val df1 = spark
       .read
-      .format("org.apache.spark.sql.cassandra")
+      .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .options(Map("table" -> "camelcasecolumns", "keyspace" -> ks))
       .option("directJoinSetting", "on")
       .load
 
     val df2 = spark
       .read
-      .format("org.apache.spark.sql.cassandra")
+      .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .options(Map("table" -> "camelcasecolumns", "keyspace" -> ks))
       .option("directJoinSetting", "on")
       .load

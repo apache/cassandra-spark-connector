@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-package org.apache.spark.sql.cassandra
+package io.teknek.arizona.spark.connector.sql.cassandra
 
 import _root_.io.teknek.arizona.spark.connector.TableRef
 import _root_.io.teknek.arizona.spark.connector.cql.CassandraConnector
@@ -39,7 +39,7 @@ import scala.jdk.CollectionConverters._
  *  A Pointer to the DatasourceV2 Implementation of The Cassandra Source
  *
  *      CREATE TEMPORARY TABLE tmpTable
- *      USING org.apache.spark.sql.cassandra
+  *      USING io.teknek.arizona.spark.connector.sql.cassandra
  *      OPTIONS (
  *       table "table",
  *       keyspace "keyspace",
@@ -56,7 +56,7 @@ class DefaultSource() extends TableProvider with DataSourceRegister {
     getTable(new CaseInsensitiveStringMap(properties))
   }
 
-  override def shortName(): String = "cassandra"
+  override def shortName(): String = "arizona-cassandra"
 
   def getTable(options: CaseInsensitiveStringMap): CassandraTable = {
     val session = SparkSession.active
@@ -97,7 +97,7 @@ object DefaultSource {
   val CassandraDataSourceUserDefinedSchemaNameProperty = "schema"
   val CassandraDataSourcePushdownEnableProperty = "pushdown"
   val CassandraDataSourceConfirmTruncateProperty = "confirm.truncate"
-  val CassandraDataSourceProviderPackageName = "org.apache.spark.sql.cassandra"
+  val CassandraDataSourceProviderPackageName = "io.teknek.arizona.spark.connector.sql.cassandra"
   val CassandraDataSourceProviderClassName = CassandraDataSourceProviderPackageName + ".DefaultSource"
 
 

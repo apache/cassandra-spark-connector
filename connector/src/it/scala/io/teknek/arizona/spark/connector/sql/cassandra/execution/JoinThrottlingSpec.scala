@@ -16,15 +16,15 @@
  * limitations under the License.
  */
 
-package org.apache.spark.sql.cassandra.execution
+package io.teknek.arizona.spark.connector.sql.cassandra.execution
 
 import _root_.io.teknek.arizona.spark.connector.SparkCassandraITFlatSpecBase
 import _root_.io.teknek.arizona.spark.connector.cluster.DefaultCluster
 import _root_.io.teknek.arizona.spark.connector.cql.CassandraConnector
 import _root_.io.teknek.arizona.spark.connector.embedded.SparkTemplate
 import _root_.io.teknek.arizona.spark.connector.rdd.ReadConf
-import _root_.org.apache.spark.sql.cassandra.CassandraSourceRelation.DirectJoinSettingParam
-import _root_.org.apache.spark.sql.cassandra._
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra.CassandraSourceRelation.DirectJoinSettingParam
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra._
 import org.scalatest.concurrent.Eventually
 
 import scala.concurrent.Future
@@ -72,7 +72,7 @@ class JoinThrottlingSpec extends SparkCassandraITFlatSpecBase with DefaultCluste
     val join = left.join(right, left("k") === right("id"))
 
     val durationMillis = timed {
-      join.write.format("org.apache.spark.sql.cassandra")
+      join.write.format("io.teknek.arizona.spark.connector.sql.cassandra")
         .options(Map("keyspace" -> ks, "table" -> "kvtarget"))
         .mode("append")
         .save()

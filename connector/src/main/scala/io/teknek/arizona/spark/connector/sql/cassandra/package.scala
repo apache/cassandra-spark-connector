@@ -16,16 +16,17 @@
  * limitations under the License.
  */
 
-package org.apache.spark.sql
+package io.teknek.arizona.spark.connector.sql
 
 import scala.language.implicitConversions
 import _root_.io.teknek.arizona.spark.connector.util.{ConfigParameter, DeprecatedConfigParameter}
+import org.apache.spark.sql.{Column, DataFrameReader, DataFrameWriter, Dataset, SQLContext, SparkSession}
 import org.apache.spark.sql.streaming.DataStreamWriter
 
 package object cassandra {
 
   /** A data frame format used to access Cassandra through Connector */
-  val CassandraFormat = "org.apache.spark.sql.cassandra"
+  val CassandraFormat = "io.teknek.arizona.spark.connector.sql.cassandra"
 
   /** Returns a map of options which configure the path to Cassandra table as well as whether pushdown is enabled
     * or not */
@@ -151,7 +152,7 @@ package object cassandra {
   @deprecated("Use SparkSession instead of SQLContext", "2.0.0")
   implicit class CassandraSQLContextFunctions(val sqlContext: SQLContext) extends AnyVal {
 
-    import _root_.org.apache.spark.sql.cassandra.CassandraSQLContextParams._
+    import _root_.io.teknek.arizona.spark.connector.sql.cassandra.CassandraSQLContextParams._
 
     /** Set current used cluster name */
     @deprecated("Use SparkSession instead of SQLContext", "2.0.0")
@@ -197,24 +198,24 @@ package object cassandra {
   }
 
   def ttl(column: Column): Column = {
-      Column(CassandraTTL(column.expr))
+      new Column(CassandraTTL(column.expr))
   }
 
   def ttl(column: String): Column = {
-      ttl(Column(column))
+      ttl(new Column(column))
   }
 
   def writeTime(column: Column): Column = {
-      Column(CassandraWriteTime(column.expr))
+      new Column(CassandraWriteTime(column.expr))
   }
 
   def writeTime(column: String): Column = {
-      writeTime(Column(column))
+      writeTime(new Column(column))
   }
 
   implicit class CassandraSparkSessionFunctions(val sparkSession: SparkSession) extends AnyVal {
 
-    import _root_.org.apache.spark.sql.cassandra.CassandraSQLContextParams._
+    import _root_.io.teknek.arizona.spark.connector.sql.cassandra.CassandraSQLContextParams._
 
     /** Set current used cluster name */
     def setCluster(cluster: String): SparkSession = {

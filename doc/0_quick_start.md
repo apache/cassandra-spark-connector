@@ -4,6 +4,9 @@
 
 In this tutorial, you'll learn how to setup a very simple Spark application for reading and writing data from/to Cassandra.
 Before you start, you need to have basic knowledge of Apache Cassandra and Apache Spark.
+This is the Arizona Spark Cassandra Connector, an independent project owned and
+maintained by Arizona. Its Spark SQL provider is
+`io.teknek.arizona.spark.connector.sql.cassandra`.
 Refer to [Datastax](https://docs.datastax.com/en/) and [Cassandra documentation](https://cassandra.apache.org/doc/latest/getting_started/index.html)
 and [Spark documentation](https://spark.apache.org/docs/latest/). 
 
@@ -34,6 +37,9 @@ This Connector does not depend on the Cassandra server code.
 
 ### Building
 See [Building And Artifacts](12_building_and_artifacts.md)
+
+For applications that also use the upstream Apache Cassandra Spark Connector,
+see the [side-by-side provider guide](side_by_side.md).
 
 ### Loading up the Spark-Shell
 
@@ -96,4 +102,3 @@ spark
 
 [Accessing data with DataFrames](14_data_frames.md)
 [More details on Connecting to Cassandra](1_connecting.md)
-

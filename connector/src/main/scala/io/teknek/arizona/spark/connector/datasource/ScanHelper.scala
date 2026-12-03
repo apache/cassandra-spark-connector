@@ -32,7 +32,7 @@ import _root_.io.teknek.arizona.spark.connector.util.CqlWhereParser.{EqPredicate
 import _root_.io.teknek.arizona.spark.connector.util.Quote.quote
 import _root_.io.teknek.arizona.spark.connector.util.{CqlWhereParser, Logging}
 import _root_.io.teknek.arizona.spark.connector.{ColumnName, ColumnRef, TTL, WriteTime}
-import _root_.org.apache.spark.sql.cassandra.DsePredicateRules.StorageAttachedIndex
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra.DsePredicateRules.StorageAttachedIndex
 
 import scala.jdk.CollectionConverters._
 

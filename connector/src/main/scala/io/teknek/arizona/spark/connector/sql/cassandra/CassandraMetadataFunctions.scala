@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-package org.apache.spark.sql.cassandra
+package io.teknek.arizona.spark.connector.sql.cassandra
 
 import _root_.io.teknek.arizona.spark.connector.datasource.CassandraTable
 import org.apache.spark.sql.catalyst.FunctionIdentifier
@@ -89,8 +89,8 @@ object CassandraMetadataFunction {
 
   def cassandraTTLFunctionBuilder(args: Seq[Expression]): CassandraTTL = {
     if (args.length != 1) {
-      throw new AnalysisException(s"Unable to call Cassandra ttl with more than 1 argument, given" +
-        s" $args")
+      throw new AnalysisException("UNSUPPORTED_FEATURE", Map("feature" ->
+        (s"Unable to call Cassandra ttl with more than 1 argument, given $args")))
     }
     CassandraTTL(args.head)
   }
@@ -105,8 +105,8 @@ object CassandraMetadataFunction {
 
   def cassandraWriteTimeFunctionBuilder(args: Seq[Expression]): CassandraWriteTime = {
     if (args.length != 1) {
-      throw new AnalysisException(s"Unable to call Cassandra writetime with more than 1 argument," +
-        s" given $args")
+      throw new AnalysisException("UNSUPPORTED_FEATURE", Map("feature" ->
+        (s"Unable to call Cassandra writetime with more than 1 argument, given $args")))
     }
     CassandraWriteTime(args.head)
   }
@@ -137,7 +137,8 @@ object CassandraMetaDataRule extends Rule[LogicalPlan] {
     val columnDef = cassandraTable.tableDef.columnByName(cassandraColumnName)
 
     if (columnDef.isPrimaryKeyColumn)
-      throw new AnalysisException(s"Unable to use ${metaDataExpression.cql} function on non-normal column ${columnDef.columnName}")
+      throw new AnalysisException("UNSUPPORTED_FEATURE", Map("feature" ->
+        s"Unable to use ${metaDataExpression.cql} function on non-normal column ${columnDef.columnName}"))
 
     //Used for CassandraRelation Leaves, giving them a reference to the underlying Metadata
     val (cassandraAttributeReference, cassandraField) = if (columnDef.isMultiCell) {

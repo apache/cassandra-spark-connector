@@ -319,7 +319,7 @@ abstract class AbstractTypeTest[TestType: ClassTag, DriverType <: AnyRef : Class
   }
 
   def dataframeReadWrite(): Unit = {
-    val cassandraFormat = "org.apache.spark.sql.cassandra"
+    val cassandraFormat = "io.teknek.arizona.spark.connector.sql.cassandra"
 
     val readTableOptions = Map(
       "keyspace" -> keyspaceName,
@@ -445,4 +445,3 @@ abstract class AbstractTypeTest[TestType: ClassTag, DriverType <: AnyRef : Class
   }
 
 }
-

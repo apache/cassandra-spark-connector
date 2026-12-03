@@ -23,7 +23,7 @@ import _root_.io.teknek.arizona.spark.connector.SparkCassandraITFlatSpecBase
 import _root_.io.teknek.arizona.spark.connector.cluster.DefaultCluster
 import _root_.io.teknek.arizona.spark.connector.cql.CassandraConnector
 import _root_.io.teknek.arizona.spark.connector._
-import _root_.org.apache.spark.sql.cassandra._
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra._
 import org.scalatest.matchers.{MatchResult, Matcher}
 
 case class Ingredients(id: Int, ingredient: (String, Array[Byte]))

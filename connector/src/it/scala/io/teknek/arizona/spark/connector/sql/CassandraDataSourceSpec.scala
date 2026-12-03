@@ -25,8 +25,8 @@ import _root_.io.teknek.arizona.spark.connector.{SparkCassandraITFlatSpecBase, _
 import org.apache.spark.SparkConf
 import org.apache.spark.sql.{DataFrame, SparkSession}
 import org.apache.spark.sql.SaveMode._
-import _root_.org.apache.spark.sql.cassandra.CassandraSourceRelation.InClauseToJoinWithTableConversionThreshold
-import _root_.org.apache.spark.sql.cassandra.{AnalyzedPredicates, CassandraPredicateRules, CassandraSourceRelation}
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra.CassandraSourceRelation.InClauseToJoinWithTableConversionThreshold
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra.{AnalyzedPredicates, CassandraPredicateRules, CassandraSourceRelation}
 import org.apache.spark.sql.execution.datasources.v2.BatchScanExec
 import org.apache.spark.sql.execution.adaptive.AdaptiveSparkPlanExec
 import org.apache.spark.sql.sources.{EqualTo, Filter}
@@ -127,7 +127,7 @@ class CassandraDataSourceSpec extends SparkCassandraITFlatSpecBase with DefaultC
   it should "allow to save data to a cassandra table" in {
     spark.sql(s"SELECT a, b from $ks.test1")
       .write
-      .format("org.apache.spark.sql.cassandra")
+      .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .options(Map("table" -> "test_insert1", "keyspace" -> ks))
       .mode("append")
       .save()
@@ -138,7 +138,7 @@ class CassandraDataSourceSpec extends SparkCassandraITFlatSpecBase with DefaultC
   it should "allow to overwrite a cassandra table" in {
     spark.sql(s"SELECT a, b from $ks.test1")
       .write
-      .format("org.apache.spark.sql.cassandra")
+      .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .mode(Overwrite)
       .options(Map("table" -> "test_insert2", "keyspace" -> ks, "confirm.truncate" -> "true"))
       .save()
@@ -174,7 +174,7 @@ class CassandraDataSourceSpec extends SparkCassandraITFlatSpecBase with DefaultC
     val df = sc.parallelize(Seq(test_df)).toDF
 
     df.write
-      .format("org.apache.spark.sql.cassandra")
+      .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .mode(Overwrite)
       .options(Map("table" -> "df_test", "keyspace" -> ks, "confirm.truncate" -> "true"))
       .save()
@@ -189,7 +189,7 @@ class CassandraDataSourceSpec extends SparkCassandraITFlatSpecBase with DefaultC
     val df = sc.parallelize(Seq(test_df)).toDF
 
     df.write
-      .format("org.apache.spark.sql.cassandra")
+      .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .mode(Overwrite)
       .options(Map("table" -> "df_test2", "keyspace" -> ks, "confirm.truncate" -> "true"))
       .save()
@@ -205,7 +205,7 @@ class CassandraDataSourceSpec extends SparkCassandraITFlatSpecBase with DefaultC
 
     val message = intercept[UnsupportedOperationException] {
       df.write
-        .format("org.apache.spark.sql.cassandra")
+        .format("io.teknek.arizona.spark.connector.sql.cassandra")
         .mode(Overwrite)
         .options(Map("table" -> "df_test2", "keyspace" -> ks, "confirm.truncate" -> "false"))
         .save()
@@ -223,7 +223,7 @@ class CassandraDataSourceSpec extends SparkCassandraITFlatSpecBase with DefaultC
 
     val df = spark
       .read
-      .format("org.apache.spark.sql.cassandra")
+        .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .options(Map("keyspace" -> ks, "table" -> "test1", "pushdown" -> "true"))
       .load().filter("a=1 and b=2 and c=1 and e=1")
 
@@ -237,7 +237,7 @@ class CassandraDataSourceSpec extends SparkCassandraITFlatSpecBase with DefaultC
 
     val df = spark
       .read
-      .format("org.apache.spark.sql.cassandra")
+        .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .options(Map(
         "keyspace" -> ks,
         "table" -> "test1",
@@ -268,7 +268,7 @@ class CassandraDataSourceSpec extends SparkCassandraITFlatSpecBase with DefaultC
 
     val df = spark
       .read
-      .format("org.apache.spark.sql.cassandra")
+        .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .options(Map("keyspace" -> ks, "table" -> "test1", PushdownUsesConf.testKey -> "Don't Remove"))
       .load().filter("g=1 and h=1")
 
@@ -276,7 +276,7 @@ class CassandraDataSourceSpec extends SparkCassandraITFlatSpecBase with DefaultC
 
     val df2 = spark
       .read
-      .format("org.apache.spark.sql.cassandra")
+        .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .options(Map("keyspace" -> ks, "table" -> "test1", "pushdown" -> "true"))
       .load().filter("g=1 and h=1")
 
@@ -420,7 +420,7 @@ class CassandraDataSourceSpec extends SparkCassandraITFlatSpecBase with DefaultC
   it should "read from materialized view by new partition key" in  {
     val df = spark
       .read
-      .format("org.apache.spark.sql.cassandra")
+        .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .options(Map("keyspace" -> ks, "table" -> "test1_by_g"))
       .load().filter("g=1")
 
@@ -430,7 +430,7 @@ class CassandraDataSourceSpec extends SparkCassandraITFlatSpecBase with DefaultC
   it should "have predicates pushed down when reading from materialized view" in  {
     val df = spark
       .read
-      .format("org.apache.spark.sql.cassandra")
+        .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .options(Map("keyspace" -> ks, "table" -> "test1_by_g", "pushdown" -> "true"))
       .load().filter("g=1 and a=1")
 
@@ -453,7 +453,7 @@ class CassandraDataSourceSpec extends SparkCassandraITFlatSpecBase with DefaultC
     val df = sc.parallelize(Seq(test_df)).toDF
 
     val thrown = the [UnsupportedOperationException] thrownBy df.write
-      .format("org.apache.spark.sql.cassandra")
+        .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .mode(Append)
       .options(Map("table" -> "test1_by_g", "keyspace" -> ks))
       .save()

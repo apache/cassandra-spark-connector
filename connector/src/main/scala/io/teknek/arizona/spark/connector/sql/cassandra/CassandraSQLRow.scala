@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-package org.apache.spark.sql.cassandra
+package io.teknek.arizona.spark.connector.sql.cassandra
 
 import java.math.BigInteger
 import java.net.InetAddress
@@ -136,4 +136,3 @@ object CassandraSQLRow {
 
   val empty = new CassandraSQLRow(null, IndexedSeq.empty)
 }
-

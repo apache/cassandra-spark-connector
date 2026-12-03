@@ -26,7 +26,7 @@ import _root_.io.teknek.arizona.spark.connector.cql.CassandraConnector
 import _root_.io.teknek.arizona.spark.connector.types.UserDefinedType
 import _root_.io.teknek.arizona.spark.connector.util.schemaFromCassandra
 import org.apache.spark.sql.AnalysisException
-import _root_.org.apache.spark.sql.cassandra._
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra._
 import org.apache.spark.sql.catalyst.FunctionIdentifier
 import org.apache.spark.sql.functions._
 import org.scalatest.Matchers
@@ -465,4 +465,3 @@ class CassandraDataFrameMetadataSpec extends SparkCassandraITFlatSpecBase with D
   }
 
 }
-

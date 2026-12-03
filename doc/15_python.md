@@ -51,13 +51,13 @@ spark.range(1, 10)\
 
 #### Loading a DataFrame
 
-A DataFrame can be created which links to Cassandra by using the the `org.apache.spark.sql.cassandra` 
+A DataFrame can be created which links to Cassandra by using the the `io.teknek.arizona.spark.connector.sql.cassandra`
 source and by specifying keyword arguments for `keyspace` and `table`.
 
 #### Example Loading a Cassandra Table as a Pyspark DataFrame
 ```python
  spark.read\
-    .format("org.apache.spark.sql.cassandra")\
+    .format("io.teknek.arizona.spark.connector.sql.cassandra")\
     .options(table="kv", keyspace="test")\
     .load().show()
 ```
@@ -76,12 +76,12 @@ source and by specifying keyword arguments for `keyspace` and `table`.
 
 #### Saving a DataFrame to Cassandra
 
-A DataFrame can be saved to an *existing* Cassandra table by using the the `org.apache.spark.sql.cassandra` source and by specifying keyword arguments for `keyspace` and `table` and saving mode (`append`, `overwrite`, `error` or `ignore`, see [Data Sources API doc](https://spark.apache.org/docs/latest/sql-data-sources-load-save-functions.html#save-modes)).
+A DataFrame can be saved to an *existing* Cassandra table by using the the `io.teknek.arizona.spark.connector.sql.cassandra` source and by specifying keyword arguments for `keyspace` and `table` and saving mode (`append`, `overwrite`, `error` or `ignore`, see [Data Sources API doc](https://spark.apache.org/docs/latest/sql-data-sources-load-save-functions.html#save-modes)).
 
 ##### Example Saving to a Cassandra Table as a Pyspark DataFrame
 ```python
  df.write\
-    .format("org.apache.spark.sql.cassandra")\
+    .format("io.teknek.arizona.spark.connector.sql.cassandra")\
     .mode('append')\
     .options(table="kv", keyspace="test")\
     .save()
@@ -101,6 +101,6 @@ can have keys with periods.
 #### Example of using a dictionary as kwargs
 
     load_options = { "table": "kv", "keyspace": "test", "spark.cassandra.input.split.size_in_mb": "10"}
-    spark.read.format("org.apache.spark.sql.cassandra").options(**load_options).load().show()
+    spark.read.format("io.teknek.arizona.spark.connector.sql.cassandra").options(**load_options).load().show()
 
 [Next - Spark Partitioners](16_partitioning.md)

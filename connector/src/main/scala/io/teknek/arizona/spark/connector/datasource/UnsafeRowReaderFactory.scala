@@ -22,7 +22,7 @@ import com.datastax.oss.driver.api.core.cql.Row
 import _root_.io.teknek.arizona.spark.connector.cql.TableDef
 import _root_.io.teknek.arizona.spark.connector.rdd.reader.{RowReader, RowReaderFactory}
 import _root_.io.teknek.arizona.spark.connector.{CassandraRow, CassandraRowMetadata, ColumnRef, TupleValue, UDTValue}
-import _root_.org.apache.spark.sql.cassandra.CassandraSQLRow.toUnsafeSqlType
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra.CassandraSQLRow.toUnsafeSqlType
 import org.apache.spark.sql.catalyst.expressions.{UnsafeProjection, UnsafeRow}
 import org.apache.spark.sql.catalyst.{CatalystTypeConverters, InternalRow}
 import org.apache.spark.sql.types.{ArrayType, DataType, MapType, StructField, StructType}

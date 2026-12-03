@@ -16,13 +16,13 @@
  * limitations under the License.
  */
 
-package org.apache.spark.sql.cassandra
+package io.teknek.arizona.spark.connector.sql.cassandra
 
 import _root_.io.teknek.arizona.spark.connector.cql._
 import _root_.io.teknek.arizona.spark.connector.types.{IntType, TextType}
 import org.apache.spark.SparkConf
-import _root_.org.apache.spark.sql.cassandra.CassandraSourceRelation.InClauseToFullTableScanConversionThreshold
-import _root_.org.apache.spark.sql.cassandra.PredicateOps.FilterOps.columnName
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra.CassandraSourceRelation.InClauseToFullTableScanConversionThreshold
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra.PredicateOps.FilterOps.columnName
 import org.apache.spark.sql.sources._
 import org.scalatest.{FlatSpec, Matchers}
 
@@ -98,4 +98,3 @@ class InClausePredicateRulesSpec extends FlatSpec with Matchers {
   }
 
 }
-

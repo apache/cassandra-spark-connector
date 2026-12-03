@@ -100,7 +100,7 @@ val metrics = events
   .count()
 
 metrics.writeStream
-  .format("org.apache.spark.sql.cassandra")
+  .format("io.teknek.arizona.spark.connector.sql.cassandra")
   .option("keyspace", "streaming_metrics")
   .option("table", "clickstream_metrics")
   .option("checkpointLocation", "/var/lib/spark/checkpoints/clickstream-metrics")

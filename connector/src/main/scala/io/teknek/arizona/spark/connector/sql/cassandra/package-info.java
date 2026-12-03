@@ -16,4 +16,4 @@
  * limitations under the License.
  */
 
-package org.apache.spark.sql.cassandra;
+package io.teknek.arizona.spark.connector.sql.cassandra;

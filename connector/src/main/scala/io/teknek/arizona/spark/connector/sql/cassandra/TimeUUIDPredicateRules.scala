@@ -17,13 +17,13 @@
  */
 
 
-package org.apache.spark.sql.cassandra
+package io.teknek.arizona.spark.connector.sql.cassandra
 
 import _root_.io.teknek.arizona.spark.connector.cql.TableDef
 import _root_.io.teknek.arizona.spark.connector.types.TimeUUIDType
 import _root_.io.teknek.arizona.spark.connector.util.Logging
 import org.apache.spark.SparkConf
-import _root_.org.apache.spark.sql.cassandra.PredicateOps.FilterOps
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra.PredicateOps.FilterOps
 import org.apache.spark.sql.sources.Filter
 
 /** All non-equal predicates on a TimeUUID column are going to fail and fail
