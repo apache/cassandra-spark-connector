@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-VERSION="10.0.1"
+VERSION="10.0.2"
 TAG="v${VERSION}"
 ROOT="$(git rev-parse --show-toplevel)"
 cd "$ROOT"
