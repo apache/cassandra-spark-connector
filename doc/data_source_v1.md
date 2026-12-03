@@ -2,6 +2,12 @@
 
 For Spark < 3.0 and SCC < 3.0
 
+This documentation describes the Arizona Spark Cassandra Connector, an
+independent Arizona project. Its provider name is
+`io.teknek.arizona.spark.connector.sql.cassandra`; use that name in `format`
+calls. The provider can coexist with the upstream provider
+`org.apache.spark.sql.cassandra` in the same Spark application.
+
 ## Datasets (Previously DataFrames)
 
 DataSources in Spark take a map of Options which define how the source should act. The
@@ -38,10 +44,10 @@ There are also some helper methods which simplify setting Spark Cassandra
 Connector related parameters. This makes it easier to set parameters without
 remembering the above syntax:
 ```scala
-import org.apache.spark.sql.cassandra._
+import io.teknek.arizona.spark.connector.sql.cassandra._
 
-import com.datastax.spark.connector.cql.CassandraConnectorConf
-import com.datastax.spark.connector.rdd.ReadConf
+import io.teknek.arizona.spark.connector.cql.CassandraConnectorConf
+import io.teknek.arizona.spark.connector.rdd.ReadConf
 
 // set params for all clusters and keyspaces
 spark.setCassandraConf(CassandraConnectorConf.KeepAliveMillisParam.option(10000))
@@ -63,19 +69,19 @@ spark.setCassandraConf("default", "test", ReadConf.SplitSizeInMBParam.option(128
 
 val df = spark
   .read
-  .format("org.apache.spark.sql.cassandra")
+  .format("io.teknek.arizona.spark.connector.sql.cassandra")
   .options(Map( "table" -> "words", "keyspace" -> "test"))
   .load() // This Dataset will use a spark.cassandra.input.size of 128
 
 val otherdf =  spark
   .read
-  .format("org.apache.spark.sql.cassandra")
+  .format("io.teknek.arizona.spark.connector.sql.cassandra")
   .options(Map( "table" -> "words", "keyspace" -> "test" , "cluster" -> "ClusterOne"))
   .load() // This Dataset will use a spark.cassandra.input.size of 32
 
 val lastdf = spark
   .read
-  .format("org.apache.spark.sql.cassandra")
+  .format("io.teknek.arizona.spark.connector.sql.cassandra")
   .options(Map(
     "table" -> "words",
     "keyspace" -> "test" ,
@@ -88,7 +94,7 @@ val lastdf = spark
 ### Creating Datasets using Read Commands
 
 The most programmatic way to create a Dataset is to invoke a `read` command on the SparkSession. This
-will build a `DataFrameReader`. Specify `format` as `org.apache.spark.sql.cassandra`.
+will build a `DataFrameReader`. Specify `format` as `io.teknek.arizona.spark.connector.sql.cassandra`.
 You can then use `options` to give a map of `Map[String,String]` of options as described above.
 Then finish by calling `load` to actually get a `Dataset`. This code is all lazy
 and will not actually load any data until an action is called.
@@ -101,7 +107,7 @@ As well as specifying all these parameters manually, we offer a set of
 ```scala
 val df = spark
   .read
-  .format("org.apache.spark.sql.cassandra")
+  .format("io.teknek.arizona.spark.connector.sql.cassandra")
   .options(Map( "table" -> "words", "keyspace" -> "test" ))
   .load()
   
@@ -114,12 +120,12 @@ fox  40
 ```
 
 There are also some helper methods which can make creating Datasets easier. They can 
-be accessed after importing `org.apache.spark.sql.cassandra` package. In the following 
+be accessed after importing `io.teknek.arizona.spark.connector.sql.cassandra` package. In the following
 example, all the commands used to create the Dataset are equivalent:
 
 #### Example Using Format Helper Functions
 ```scala
-import org.apache.spark.sql.cassandra._
+import io.teknek.arizona.spark.connector.sql.cassandra._
 
 val df = spark
   .read
@@ -138,7 +144,7 @@ val df = spark
 ### Creating Datasets using Spark SQL
 
 Accessing Datasets using Spark SQL involves creating temporary views with the format 
- as `org.apache.spark.sql.cassandra`. The `OPTIONS` passed to this table are used to
+ as `io.teknek.arizona.spark.connector.sql.cassandra`. The `OPTIONS` passed to this table are used to
 establish a relation between the CassandraTable and the Spark catalog reference.
 
 #### Example Creating a Source Using Spark SQL:
@@ -146,7 +152,7 @@ establish a relation between the CassandraTable and the Spark catalog reference.
 Create Relation with the Cassandra table test.words
 ```scala
 val createDDL = """CREATE TEMPORARY VIEW words
-     USING org.apache.spark.sql.cassandra
+     USING io.teknek.arizona.spark.connector.sql.cassandra
      OPTIONS (
      table "words",
      keyspace "test",
@@ -181,14 +187,14 @@ df.write
 ```
 
 Similarly to reading Cassandra tables into Datasets, we have some helper methods for the write path which are 
-provided by `org.apache.spark.sql.cassandra` package. In the following example, all the commands are equivalent:
+provided by `io.teknek.arizona.spark.connector.sql.cassandra` package. In the following example, all the commands are equivalent:
 
 #### Example Using Helper Commands to Write Datasets
 ```scala
-import org.apache.spark.sql.cassandra._
+import io.teknek.arizona.spark.connector.sql.cassandra._
 
 df.write
-  .format("org.apache.spark.sql.cassandra")
+  .format("io.teknek.arizona.spark.connector.sql.cassandra")
   .options(Map("table" -> "words_copy", "keyspace" -> "test", "cluster" -> "cluster_B"))
   .mode("append")
   .save()
@@ -210,7 +216,7 @@ val streamingDF = ...some definition of the stream ...
 val query = streamingDF.writeStream
   .outputMode(OutputMode.Update)
   .option("checkpointLocation", "webhdfs://192.168.0.10:5598/checkpoint")
-  .format("org.apache.spark.sql.cassandra")
+  .format("io.teknek.arizona.spark.connector.sql.cassandra")
   .option("keyspace", "test")
   .option("table", "sttest")
   .start()
@@ -267,7 +273,7 @@ sorting direction for clustering columns, and additional table options.
 #### Example Creating a Cassandra Table from a Dataset
 ```scala
 // Add spark connector specific methods to Dataset
-import com.datastax.spark.connector._
+import io.teknek.arizona.spark.connector._
 
 val df = spark
   .read
@@ -318,7 +324,7 @@ Spark plans and provide unique C* specific optimizations. To load these rules yo
 directly add the extensions to your Spark environment or they can be added via a configuration property
 
 ```
-spark.sql.extensions = com.datastax.spark.connector.CassandraSparkExtensions
+spark.sql.extensions = io.teknek.arizona.spark.connector.CassandraSparkExtensions
 ```
 
 Within this file are the triggers for handling `ttl`, `writetime` functions (`ttl` and
@@ -332,7 +338,7 @@ Session as following:
 
 ```scala
 import org.apache.spark.sql.catalyst.FunctionIdentifier
-import org.apache.spark.sql.cassandra.CassandraMetadataFunction
+import io.teknek.arizona.spark.connector.sql.cassandra.CassandraMetadataFunction
 import org.apache.spark.sql.catalyst.expressions.Expression
 
 spark.sessionState.functionRegistry.registerFunction(FunctionIdentifier("ttl"),

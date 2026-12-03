@@ -18,11 +18,11 @@
 
 package org.apache.spark.sql
 
-import com.datastax.spark.connector.SparkCassandraITFlatSpecBase
-import com.datastax.spark.connector.cluster.DefaultCluster
-import com.datastax.spark.connector.cql.CassandraConnector
-import com.datastax.spark.connector.rdd.CqlWhereClause
-import com.datastax.spark.connector.util.CatalystUtil._
+import _root_.io.teknek.arizona.spark.connector.SparkCassandraITFlatSpecBase
+import _root_.io.teknek.arizona.spark.connector.cluster.DefaultCluster
+import _root_.io.teknek.arizona.spark.connector.cql.CassandraConnector
+import _root_.io.teknek.arizona.spark.connector.rdd.CqlWhereClause
+import _root_.io.teknek.arizona.spark.connector.util.CatalystUtil._
 
 import scala.concurrent.Future
 
@@ -30,7 +30,7 @@ class CassandraPrunedFilteredScanSpec extends SparkCassandraITFlatSpecBase with 
 
   override lazy val conn = CassandraConnector(defaultConf)
 
-  val cassandraFormat = "org.apache.spark.sql.cassandra"
+  val cassandraFormat = "io.teknek.arizona.spark.connector.sql.cassandra"
 
   override def beforeClass {
     conn.withSessionDo { session =>

@@ -4,6 +4,9 @@
 
 In this tutorial, you'll learn how to setup a very simple Spark application for reading and writing data from/to Cassandra.
 Before you start, you need to have basic knowledge of Apache Cassandra and Apache Spark.
+This is the Arizona Spark Cassandra Connector, an independent project owned and
+maintained by Arizona. Its Spark SQL provider is
+`io.teknek.arizona.spark.connector.sql.cassandra`.
 Refer to [Datastax](https://docs.datastax.com/en/) and [Cassandra documentation](https://cassandra.apache.org/doc/latest/getting_started/index.html)
 and [Spark documentation](https://spark.apache.org/docs/latest/). 
 
@@ -15,17 +18,17 @@ Configure a new Scala project with the Apache Spark and dependency.
 
 The dependencies are easily retrieved via Maven Central 
 
-    libraryDependencies += "com.datastax.spark" % "spark-cassandra-connector_2.12" % "3.5.1"
+    libraryDependencies += "io.teknek.arizona.spark" % "arizona-spark-connector_2.12" % "3.5.1"
  
 The spark-packages libraries can also be used with spark-submit and spark shell, these
 commands will place the connector and all of its dependencies on the path of the
 Spark Driver and all Spark Executors.
    
-    $SPARK_HOME/bin/spark-shell --packages com.datastax.spark:spark-cassandra-connector_2.12:3.5.1
-    $SPARK_HOME/bin/spark-submit --packages com.datastax.spark:spark-cassandra-connector_2.12:3.5.1
+    $SPARK_HOME/bin/spark-shell --packages io.teknek.arizona.spark:arizona-spark-connector_2.12:3.5.1
+    $SPARK_HOME/bin/spark-submit --packages io.teknek.arizona.spark:arizona-spark-connector_2.12:3.5.1
 
 For the list of available versions, see:
-- https://repo1.maven.org/maven2/com/datastax/spark/spark-cassandra-connector_2.12/
+- https://repo1.maven.org/maven2/com/datastax/spark/arizona-spark-connector_2.12/
  
 This Connector does not depend on the Cassandra server code.
 
@@ -35,6 +38,9 @@ This Connector does not depend on the Cassandra server code.
 ### Building
 See [Building And Artifacts](12_building_and_artifacts.md)
 
+For applications that also use the upstream Apache Cassandra Spark Connector,
+see the [side-by-side provider guide](side_by_side.md).
+
 ### Loading up the Spark-Shell
 
 Run the `spark-shell` with the packages line for your version. This will include the connector
@@ -42,8 +48,8 @@ and *all* of its dependencies on the Spark Class PathTo configure
 the default Spark Configuration pass key value pairs with `--conf`
 
     $SPARK_HOME/bin/spark-shell --conf spark.cassandra.connection.host=127.0.0.1 \
-                                --packages com.datastax.spark:spark-cassandra-connector_2.12:3.5.1
-                                --conf spark.sql.extensions=com.datastax.spark.connector.CassandraSparkExtensions
+                                --packages io.teknek.arizona.spark:arizona-spark-connector_2.12:3.5.1
+                                --conf spark.sql.extensions=io.teknek.arizona.spark.connector.CassandraSparkExtensions
 
 This command would set the Spark Cassandra Connector parameter 
 `spark.cassandra.connection.host` to `127.0.0.1`. Change this
@@ -55,7 +61,7 @@ optimizations and functions.
 Create a Catalog Reference to your Cassandra Cluster
 
 ```scala
-spark.conf.set(s"spark.sql.catalog.mycatalog", "com.datastax.spark.connector.datasource.CassandraCatalog")
+spark.conf.set(s"spark.sql.catalog.mycatalog", "io.teknek.arizona.spark.connector.datasource.CassandraCatalog")
 ```
 
 ### Create a keyspace and table in Cassandra
@@ -96,4 +102,3 @@ spark
 
 [Accessing data with DataFrames](14_data_frames.md)
 [More details on Connecting to Cassandra](1_connecting.md)
-

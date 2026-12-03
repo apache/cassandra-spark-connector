@@ -1,3 +1,13 @@
+Arizona Spark Cassandra Connector
+Copyright 2026 Arizona Spark Cassandra Connector
+
+Arizona Spark Cassandra Connector is an independent project owned and
+maintained by Arizona. Arizona owns and maintains the Arizona-specific
+changes, packaging, namespace, and distribution of this fork.
+
+The original Apache Cassandra Spark Connector work and historical
+contributions remain attributed below.
+
 Apache Cassandra Apache Spark Connector
 Copyright 2014 The Apache Software Foundation
 
