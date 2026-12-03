@@ -46,7 +46,7 @@ class VarintTypeTest extends AbstractTypeTest[BigInteger, BigInteger] with Defau
 
     val normOptions = Map("keyspace" -> keyspaceName, "table" -> typeNormalTable)
     longDf.write
-      .format("org.apache.spark.sql.cassandra")
+      .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .options(normOptions)
       .mode(SaveMode.Append)
       .save()
@@ -70,7 +70,7 @@ class VarintTypeTest extends AbstractTypeTest[BigInteger, BigInteger] with Defau
       .withColumn("ckey2", bigDecimalDf("ckey2").cast(DecimalType(12,0)))
       .withColumn("data1", bigDecimalDf("data1").cast(DecimalType(12,0)))
       .write
-      .format("org.apache.spark.sql.cassandra")
+      .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .options(normOptions)
       .mode(SaveMode.Append)
       .save()
@@ -80,4 +80,3 @@ class VarintTypeTest extends AbstractTypeTest[BigInteger, BigInteger] with Defau
     row.getBigInteger("data1").longValue() should be (BigDecimalValue.longValue())
   }
 }
-

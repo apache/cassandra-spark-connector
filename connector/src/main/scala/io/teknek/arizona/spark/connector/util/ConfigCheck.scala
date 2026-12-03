@@ -20,7 +20,7 @@ package io.teknek.arizona.spark.connector.util
 
 import org.apache.commons.lang3.StringUtils
 import org.apache.spark.SparkConf
-import _root_.org.apache.spark.sql.cassandra.CassandraSourceRelation
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra.CassandraSourceRelation
 import _root_.io.teknek.arizona.spark.connector.cql.{AuthConfFactory, CassandraConnectionFactory, CassandraConnectorConf}
 import _root_.io.teknek.arizona.spark.connector.rdd.ReadConf
 import _root_.io.teknek.arizona.spark.connector.types.ColumnTypeConf
@@ -139,4 +139,3 @@ object ConfigCheck {
   }
 
 }
-

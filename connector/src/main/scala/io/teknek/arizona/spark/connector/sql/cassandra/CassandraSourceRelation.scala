@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-package org.apache.spark.sql.cassandra
+package io.teknek.arizona.spark.connector.sql.cassandra
 
 import _root_.io.teknek.arizona.spark.connector.cql.TableDef
 import _root_.io.teknek.arizona.spark.connector.datasource.{CassandraScan, CassandraTable}
@@ -24,8 +24,9 @@ import _root_.io.teknek.arizona.spark.connector.util._
 import org.apache.hadoop.hive.conf.HiveConf
 import org.apache.hadoop.security.UserGroupInformation
 import org.apache.spark.SparkConf
-import _root_.org.apache.spark.sql._
+import _root_.org.apache.spark.sql.{Dataset, _}
 import org.apache.spark.sql.execution.datasources.v2.{DataSourceV2Relation, DataSourceV2ScanRelation}
+import org.apache.spark.sql.catalyst.plans.logical.LogicalPlan
 import org.apache.spark.sql.sources._
 import org.apache.spark.sql.util.CaseInsensitiveStringMap
 
@@ -225,14 +226,15 @@ object CassandraSourceRelation extends Logging {
 
   def setDirectJoin[K: Encoder](ds: Dataset[K], directJoinSetting: DirectJoinSetting = AlwaysOn): Dataset[K] = {
     val oldPlan = ds.queryExecution.logical
-    Dataset[K](ds.sparkSession,
-      oldPlan.transform {
-        case ds@DataSourceV2Relation(_: CassandraTable, _, _, _, options) =>
-          ds.copy(options = applyDirectJoinSetting(options, directJoinSetting))
-        case ds@DataSourceV2ScanRelation(_: CassandraTable, scan: CassandraScan, _, _, _) =>
-          ds.copy(scan = scan.copy(consolidatedConf = applyDirectJoinSetting(scan.consolidatedConf, directJoinSetting)))
-      }
-    )
+    val transformedPlan = oldPlan.transform {
+      case ds@DataSourceV2Relation(_: CassandraTable, _, _, _, options) =>
+        ds.copy(options = applyDirectJoinSetting(options, directJoinSetting))
+      case ds@DataSourceV2ScanRelation(_: CassandraTable, scan: CassandraScan, _, _, _) =>
+        ds.copy(scan = scan.copy(consolidatedConf = applyDirectJoinSetting(scan.consolidatedConf, directJoinSetting)))
+    }
+    val constructor = classOf[Dataset[_]].getDeclaredConstructor(
+      classOf[SparkSession], classOf[LogicalPlan], classOf[Encoder[_]])
+    constructor.newInstance(ds.sparkSession, transformedPlan, ds.encoder).asInstanceOf[Dataset[K]]
   }
 
   val defaultClusterName = "default"

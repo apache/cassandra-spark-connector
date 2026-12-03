@@ -1129,7 +1129,7 @@ class CassandraRDDSpec extends SparkCassandraITFlatSpecBase with DefaultCluster 
   }
 
   it should "throw a meaningful exception when reading a table view" in from(cassandra = V4_0_0, dse = DSE_V6_7_0) {
-    import _root_.org.apache.spark.sql.cassandra._
+    import _root_.io.teknek.arizona.spark.connector.sql.cassandra._
 
     intercept[NoSuchNamespaceException] {
       val data = spark.read.cassandraFormat("sstable_tasks", "system_views").load()

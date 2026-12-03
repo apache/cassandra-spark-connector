@@ -6,7 +6,7 @@ import com.datastax.oss.driver.api.core.CqlSession
 import _root_.io.teknek.arizona.spark.connector.cql.CassandraConnector
 import org.apache.spark.SparkConf
 import org.apache.spark.sql.SparkSession
-import _root_.org.apache.spark.sql.cassandra._
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra._
 import org.apache.spark.sql.streaming.OutputMode
 import org.scalatest.concurrent.Eventually
 import org.scalatest.{BeforeAndAfterAll, FlatSpec, Matchers}

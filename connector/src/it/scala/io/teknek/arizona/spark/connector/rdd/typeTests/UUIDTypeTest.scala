@@ -44,7 +44,7 @@ class UUIDTypeTest extends AbstractTypeTest[UUID, UUID] with DefaultCluster {
 
     val normOptions = Map("keyspace" -> keyspaceName, "table" -> typeNormalTable)
     stringDf.write
-      .format("org.apache.spark.sql.cassandra")
+      .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .options(normOptions)
       .mode(SaveMode.Append)
       .save()
@@ -54,4 +54,3 @@ class UUIDTypeTest extends AbstractTypeTest[UUID, UUID] with DefaultCluster {
     row.getUuid("data1").toString should be (UUIDString)
   }
 }
-

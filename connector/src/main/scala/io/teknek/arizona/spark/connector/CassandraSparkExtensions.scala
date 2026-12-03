@@ -19,8 +19,8 @@
 package io.teknek.arizona.spark.connector
 
 import org.apache.spark.sql.{SparkSessionExtensions, catalyst}
-import _root_.org.apache.spark.sql.cassandra.execution.CassandraDirectJoinStrategy
-import _root_.org.apache.spark.sql.cassandra.{CassandraMetaDataRule, CassandraMetadataFunction}
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra.execution.CassandraDirectJoinStrategy
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra.{CassandraMetaDataRule, CassandraMetadataFunction}
 import org.apache.spark.sql.catalyst.FunctionIdentifier
 import _root_.io.teknek.arizona.spark.connector.util.Logging
 import org.apache.spark.sql.catalyst.expressions.Expression

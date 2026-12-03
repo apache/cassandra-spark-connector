@@ -16,7 +16,7 @@
  * limitations under the License.
  */
 
-package org.apache.spark.sql.cassandra.execution
+package io.teknek.arizona.spark.connector.sql.cassandra.execution
 
 import _root_.io.teknek.arizona.spark.connector.datasource.{CassandraScan, UnsafeRowReaderFactory, UnsafeRowWriterFactory}
 import _root_.io.teknek.arizona.spark.connector.{ColumnName, SomeColumns}

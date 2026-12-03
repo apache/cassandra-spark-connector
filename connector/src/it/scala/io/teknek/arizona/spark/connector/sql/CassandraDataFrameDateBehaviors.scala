@@ -51,7 +51,7 @@ trait CassandraDataFrameDateBehaviors extends SparkCassandraITSpecBase {
     it should s"read C* LocalDate columns in ${timeZone.getID} timezone" in {
       val df = spark
         .read
-        .format("org.apache.spark.sql.cassandra")
+        .format("io.teknek.arizona.spark.connector.sql.cassandra")
         .options(Map("table" -> readTable, "keyspace" -> ks, "cluster" -> "ClusterOne"))
         .load
 
@@ -80,7 +80,7 @@ trait CassandraDataFrameDateBehaviors extends SparkCassandraITSpecBase {
       val dataFrame = spark.createDataFrame(rows, schema)
 
       dataFrame.write
-        .format("org.apache.spark.sql.cassandra")
+        .format("io.teknek.arizona.spark.connector.sql.cassandra")
         .options(Map("table" -> writeTable, "keyspace" -> ks, "cluster" -> "ClusterOne"))
         .mode("append")
         .save

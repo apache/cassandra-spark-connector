@@ -16,12 +16,12 @@
  * limitations under the License.
  */
 
-package org.apache.spark.sql.cassandra
+package io.teknek.arizona.spark.connector.sql.cassandra
 
 import _root_.io.teknek.arizona.spark.connector.cql._
 import _root_.io.teknek.arizona.spark.connector.types._
 import org.apache.spark.SparkConf
-import _root_.org.apache.spark.sql.cassandra.SolrConstants._
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra.SolrConstants._
 import org.apache.spark.sql.sources._
 import org.scalatest.{FlatSpec, Matchers}
 
@@ -179,4 +179,3 @@ class SolrPredicateRulesSpec extends FlatSpec with Matchers {
   }
 
 }
-

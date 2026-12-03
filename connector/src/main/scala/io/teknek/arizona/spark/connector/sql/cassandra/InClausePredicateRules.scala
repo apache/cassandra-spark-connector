@@ -17,13 +17,13 @@
  */
 
 
-package org.apache.spark.sql.cassandra
+package io.teknek.arizona.spark.connector.sql.cassandra
 
 import _root_.io.teknek.arizona.spark.connector.cql.{ColumnDef, TableDef}
 import _root_.io.teknek.arizona.spark.connector.util.Logging
 import org.apache.spark.SparkConf
-import _root_.org.apache.spark.sql.cassandra.CassandraSourceRelation.InClauseToFullTableScanConversionThreshold
-import _root_.org.apache.spark.sql.cassandra.PredicateOps.FilterOps.{columnName, isInPredicate}
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra.CassandraSourceRelation.InClauseToFullTableScanConversionThreshold
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra.PredicateOps.FilterOps.{columnName, isInPredicate}
 import org.apache.spark.sql.sources.{Filter, In}
 
 object InClausePredicateRules extends CassandraPredicateRules with Logging {

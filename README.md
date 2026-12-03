@@ -1,13 +1,17 @@
 # Arizona Spark Cassandra Connector
 
-An Apache-licensed fork of the Apache Cassandra Spark Connector maintained by
-Teknek under the `io.teknek.arizona.spark` project namespace.
+An Apache-licensed fork of the Apache Cassandra Spark Connector owned and
+maintained by Arizona under the
+`io.teknek.arizona.spark` project namespace.
 
 The fork preserves the Apache License 2.0, the upstream `NOTICE` file, and the
 historical attribution of the original Apache Cassandra and DataStax work. Its
 connector APIs use the `io.teknek.arizona` namespace and new Maven coordinates.
-The `org.apache.spark.sql.cassandra` integration package and `spark.cassandra.*`
+The `io.teknek.arizona.spark.connector.sql.cassandra` integration package and `spark.cassandra.*`
 configuration keys remain unchanged where Spark compatibility requires them.
+
+Arizona is an independent project owned and maintained by Arizona. It is not the Apache Cassandra Spark
+Connector, and it is not part of the Apache Cassandra project.
 
 *Lightning-fast cluster computing with Apache Spark&trade; and Apache Cassandra&reg;.*
 
@@ -51,6 +55,19 @@ in your Spark applications.
  - Allows for execution of arbitrary CQL statements
  - Plays nice with Cassandra Virtual Nodes
  - Could be used in all languages supporting Datasets/DataFrames API: Python, R, etc.
+
+## Side-By-Side Installation
+
+Arizona uses the provider name `io.teknek.arizona.spark.connector.sql.cassandra`.
+The upstream Apache Cassandra Spark Connector uses
+`org.apache.spark.sql.cassandra`. Because the providers and implementation
+packages are distinct, both connectors can be included in the same Spark
+application. Use the fully qualified provider name for each connector when
+calling `format`. The upstream connector registers the short name `cassandra`,
+while Arizona registers `arizona-cassandra`; fully qualified names are
+recommended in shared applications because they make the choice explicit.
+
+See the [side-by-side provider guide](doc/side_by_side.md) for a small example.
 
 ## Version Compatibility
 
@@ -228,6 +245,8 @@ outputLocation defaults to doc/reference.md
 ## License
 
 Copyright 2014, Apache Software Foundation
+Copyright 2026 Arizona Spark Cassandra Connector, for Arizona-specific changes
+and distribution
 
 Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at
 

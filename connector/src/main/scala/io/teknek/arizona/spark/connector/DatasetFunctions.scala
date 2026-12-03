@@ -23,7 +23,7 @@ import _root_.io.teknek.arizona.spark.connector.cql._
 import _root_.io.teknek.arizona.spark.connector.mapper.DataFrameColumnMapper
 import org.apache.spark.SparkContext
 import org.apache.spark.sql.{Dataset, Encoder}
-import _root_.org.apache.spark.sql.cassandra.{AlwaysOn, CassandraSourceRelation, DirectJoinSetting}
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra.{AlwaysOn, CassandraSourceRelation, DirectJoinSetting}
 
 /** Provides Cassandra-specific methods on [[org.apache.spark.sql.DataFrame]] */
 class DatasetFunctions[K: Encoder](dataset: Dataset[K]) extends Serializable {

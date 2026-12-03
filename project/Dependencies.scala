@@ -65,6 +65,7 @@ object Dependencies
   }
 
   object TestConnector {
+    val upstreamSparkCassandraConnector = "com.datastax.spark" %% "spark-cassandra-connector" % "3.5.1" % "test"
     val commonsIO         = "commons-io"              %  "commons-io"                   % CommonsIO    % "test,it"       // ApacheV2
     val scalaCheck        = "org.scalacheck"          %% "scalacheck"                   % ScalaCheck   % "test,it"      // BSD
     val sparkCoreT        = "org.apache.spark"        %% "spark-core"                   % ApacheSpark  % "test,it" classifier "tests"
@@ -74,6 +75,7 @@ object Dependencies
     val cassandraContainer = "org.testcontainers"     %  "testcontainers-cassandra"     % "2.0.5"   % "test,it"
 
     val dependencies = Seq(
+      upstreamSparkCassandraConnector,
       scalaCheck,
       sparkCoreT,
       sparkStreamingT,

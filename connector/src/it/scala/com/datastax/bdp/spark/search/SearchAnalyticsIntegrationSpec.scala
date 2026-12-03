@@ -26,8 +26,8 @@ import _root_.io.teknek.arizona.spark.connector.cql.CassandraConnector
 import _root_.io.teknek.arizona.spark.connector.datasource.{CassandraCatalog, CassandraScan}
 import _root_.io.teknek.arizona.spark.connector.rdd.{CqlWhereClause}
 import org.apache.spark.SparkConf
-import _root_.org.apache.spark.sql.cassandra.CassandraSourceRelation.SearchPredicateOptimizationParam
-import _root_.org.apache.spark.sql.cassandra._
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra.CassandraSourceRelation.SearchPredicateOptimizationParam
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra._
 import org.apache.spark.sql.execution.datasources.v2.BatchScanExec
 import org.apache.spark.sql.{DataFrame, _}
 

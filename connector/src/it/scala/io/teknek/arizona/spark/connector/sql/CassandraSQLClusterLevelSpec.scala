@@ -23,7 +23,7 @@ import _root_.io.teknek.arizona.spark.connector.cluster.TwoClustersWithOneNode
 import _root_.io.teknek.arizona.spark.connector.cql.CassandraConnector
 import _root_.io.teknek.arizona.spark.connector.cql.CassandraConnectorConf.{ConnectionHostParam, ConnectionPortParam}
 import org.apache.spark.sql.SparkSession
-import _root_.org.apache.spark.sql.cassandra._
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra._
 
 import scala.concurrent.Future
 

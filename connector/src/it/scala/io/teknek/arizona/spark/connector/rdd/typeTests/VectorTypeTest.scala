@@ -27,7 +27,7 @@ import _root_.io.teknek.arizona.spark.connector.mapper.ColumnMapper
 import _root_.io.teknek.arizona.spark.connector.rdd.ValidRDDType
 import _root_.io.teknek.arizona.spark.connector.rdd.reader.RowReaderFactory
 import org.apache.spark.sql.SaveMode
-import _root_.org.apache.spark.sql.cassandra.{DataFrameReaderWrapper, DataFrameWriterWrapper}
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra.{DataFrameReaderWrapper, DataFrameWriterWrapper}
 
 import scala.collection.convert.ImplicitConversionsToScala._
 import scala.reflect.ClassTag
@@ -245,4 +245,3 @@ class DoubleVectorTypeTest extends VectorTypeTest[Double, java.lang.Double, Doub
 }
 
 case class DoubleVectorItem(id: Int, v: Seq[Double])
-

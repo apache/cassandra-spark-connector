@@ -24,7 +24,7 @@ import _root_.io.teknek.arizona.spark.connector.cql.CassandraConnector
 import _root_.io.teknek.arizona.spark.connector.datasource.CassandraCatalog
 import _root_.io.teknek.arizona.spark.connector.rdd.ReadConf
 import _root_.io.teknek.arizona.spark.connector.util.CatalystUtil._
-import _root_.org.apache.spark.sql.cassandra._
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra._
 import org.apache.spark.sql.internal.SQLConf
 
 import scala.concurrent.Future

@@ -25,7 +25,7 @@ import _root_.io.teknek.arizona.spark.connector.SparkCassandraITFlatSpecBase
 import _root_.io.teknek.arizona.spark.connector.cluster.DefaultCluster
 import _root_.io.teknek.arizona.spark.connector.cql.CassandraConnector
 import _root_.io.teknek.arizona.spark.connector._
-import _root_.org.apache.spark.sql.cassandra._
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra._
 import org.apache.spark.sql.functions._
 
 class DateRangeTypeSpec extends SparkCassandraITFlatSpecBase with DefaultCluster {
@@ -102,4 +102,3 @@ class DateRangeTypeSpec extends SparkCassandraITFlatSpecBase with DefaultCluster
   }
 
 }
-

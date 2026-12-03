@@ -73,7 +73,7 @@ class CassandraDataFrameSelectUdtSpec extends SparkCassandraITFlatSpecBase with 
   trait Env {
     val df = spark
       .read
-      .format("org.apache.spark.sql.cassandra")
+      .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .options(
         Map(
           "table" -> "crash_test",

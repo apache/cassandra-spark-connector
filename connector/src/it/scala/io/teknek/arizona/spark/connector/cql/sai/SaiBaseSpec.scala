@@ -24,7 +24,7 @@ import _root_.io.teknek.arizona.spark.connector.cql.CassandraConnector
 import _root_.io.teknek.arizona.spark.connector.datasource.{CassandraScan, CassandraScanBuilder}
 import _root_.io.teknek.arizona.spark.connector.rdd.CqlWhereClause
 import org.apache.spark.sql.DataFrame
-import _root_.org.apache.spark.sql.cassandra._
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra._
 import org.apache.spark.sql.catalyst.expressions.AttributeReference
 import org.apache.spark.sql.execution.datasources.v2.BatchScanExec
 import org.apache.spark.sql.execution.{FilterExec, ProjectExec, SparkPlan}

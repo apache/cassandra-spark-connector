@@ -44,7 +44,7 @@ class InetTypeTest extends AbstractTypeTest[InetAddress, InetAddress] with Defau
 
     val normOptions = Map("keyspace" -> keyspaceName, "table" -> typeNormalTable)
     stringDf.write
-      .format("org.apache.spark.sql.cassandra")
+      .format("io.teknek.arizona.spark.connector.sql.cassandra")
       .options(normOptions)
       .mode(SaveMode.Append)
       .save()
@@ -54,4 +54,3 @@ class InetTypeTest extends AbstractTypeTest[InetAddress, InetAddress] with Defau
     row.getInetAddress("data1") should be (InetAddress.getByName(InetString))
   }
 }
-

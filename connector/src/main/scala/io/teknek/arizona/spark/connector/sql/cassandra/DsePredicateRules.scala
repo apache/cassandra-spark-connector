@@ -16,13 +16,13 @@
  * limitations under the License.
  */
 
-package org.apache.spark.sql.cassandra
+package io.teknek.arizona.spark.connector.sql.cassandra
 
 import _root_.io.teknek.arizona.spark.connector.cql.{IndexDef, TableDef}
 import _root_.io.teknek.arizona.spark.connector.types._
 import _root_.io.teknek.arizona.spark.connector.util.Logging
 import org.apache.spark.SparkConf
-import _root_.org.apache.spark.sql.cassandra.PredicateOps.FilterOps
+import _root_.io.teknek.arizona.spark.connector.sql.cassandra.PredicateOps.FilterOps
 import org.apache.spark.sql.sources.{EqualTo, Filter, IsNotNull}
 import scala.collection.compat._
 
@@ -153,6 +153,4 @@ object DsePredicateRules extends CassandraPredicateRules with Logging {
     }
   }
 }
-
-
 
