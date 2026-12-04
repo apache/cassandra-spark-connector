@@ -34,7 +34,7 @@ object Versions {
 
   val ApacheSpark     = "3.5.8"
   val SparkJetty      = "9.4.58.v20250814"
-  val SolrJ           = "8.3.0"
+  val SolrJ           = "10.1.0"
 
   val ScalaCompat         = "2.11.0"
   val ParallelCollections = "1.0.4"
